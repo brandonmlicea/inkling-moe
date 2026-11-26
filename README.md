@@ -70,6 +70,8 @@ Perplexity (lower is better) on held-out text of each kind, 20 chunks of 512 tok
 | 40%, unlocking | 2.66 | 4.02 | 10.57 | 8.62 |
 | 40%, frozen | 2.82 | 6.95 | 14.78 | 15.65 |
 
+I also cut the 10 experts per layer that reasoning, code and sci-fi use least out of the file itself (`scripts/prune96.py`, ranked by the most any of the three uses each expert). They carry 1.1 to 1.8% of those domains' routing and 4.2% of trivia's. The file went from 6.67 to 6.10 GB, and perplexity moved +0.5% on reasoning, +1.1% on sci-fi, +3.8% on code and +6.7% on trivia. That is not free, and the module already keeps those experts off the GPU without losing them, so I kept all 96.
+
 Cutting experts for good (frozen) hurts code most, because code reaches for the widest set of experts. Letting them unlock keeps most of it: at three quarters of the experts, everything is within 5% and reasoning within 1%. Trivia loses the most, which is the point.
 
 ## Memory on an 8 GB card at 262,144 tokens
